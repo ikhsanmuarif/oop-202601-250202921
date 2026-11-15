@@ -1,0 +1,35 @@
+---
+title: Sequence Diagram - Pengajuan Peminjaman (JadwalPeminjaman.ajukan)
+---
+sequenceDiagram
+    autonumber
+    actor Pemohon as Pemohon (kode pemanggil)
+    participant PM as baru : Peminjaman
+    participant J as jadwal : JadwalPeminjaman
+    participant L as daftar : List‹Peminjaman›
+    participant E as Exception (AsetPinjamException)
+
+    Pemohon->>+PM: new Peminjaman(id, peminjam, aset, mulai, selesai)
+    Note right of PM: Validasi konstruktor: semua data wajib ada,<br/>selesai harus setelah mulai (IllegalArgumentException).<br/>Status awal = DIAJUKAN
+    PM-->>-Pemohon: baru
+
+    Pemohon->>+J: ajukan(baru)
+
+    J->>+J: bentrok(baru)
+    Note right of J: true jika ada peminjaman lain<br/>untuk ASET YANG SAMA yang waktunya tumpang tindih
+    J-->>-J: boolean
+
+    alt Skenario bentrok: bentrok(baru) = true
+        J->>E: new PeminjamanBentrokException(...)
+        J--)Pemohon: throw PeminjamanBentrokException
+        Note over J,L: Peminjaman TIDAK ditambahkan ke daftar
+    else Skenario kuota habis: aset laptop dan peminjam sudah memegang kuotaLaptop laptop aktif (DISETUJUI atau DIPINJAM)
+        J->>E: new KuotaHabisException(...)
+        J--)Pemohon: throw KuotaHabisException
+        Note over J,L: Peminjaman TIDAK ditambahkan ke daftar
+    else Skenario sukses: tidak bentrok dan kuota masih ada
+        J->>+L: add(baru)
+        L-->>-J: true
+        J-->>Pemohon: selesai tanpa exception (status baru = DIAJUKAN)
+    end
+    deactivate J

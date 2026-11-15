@@ -1,0 +1,278 @@
+classDiagram
+    direction LR
+
+    namespace id.ac.upb.asetpinjam.config {
+        class Varian {
+            -int[] DENDA_PER_HARI$
+            -int[] BATAS_DURASI_JAM$
+            -int[] KUOTA_LAPTOP$
+            -Varian aktif$
+            +String nim
+            +String nama
+            +int dendaPerHari
+            +int batasDurasiJam
+            +int kuotaLaptop
+            -Varian(nim: String, nama: String)
+            +dariNim(nim: String, nama: String)$ Varian
+            +aktif()$ Varian
+        }
+    }
+
+    namespace id.ac.upb.asetpinjam.kontrak {
+        class DapatDipinjam {
+            <<interface>>
+            +bisaDipinjam() boolean
+        }
+        class AturanDenda {
+            <<interface>>
+            +hitung(aset: Aset, hariTerlambat: int) long
+        }
+    }
+
+    namespace id.ac.upb.asetpinjam.model {
+        class Aset {
+            <<abstract>>
+            -String kode
+            -String nama
+            -StatusAset status
+            -Kondisi kondisi
+            +Aset(kode: String, nama: String)
+            +getKode() String
+            +getNama() String
+            +getStatus() StatusAset
+            +getKondisi() Kondisi
+            +setNama(nama: String) void
+            +setStatus(status: StatusAset) void
+            +setKondisi(kondisi: Kondisi) void
+            +bisaDipinjam() boolean
+            +getJenis() JenisAset
+            +hitungDenda(hariTerlambat: int) long
+        }
+        class Ruang {
+            -int kapasitas
+            +Ruang(kode: String, nama: String, kapasitas: int)
+            +getKapasitas() int
+            +getJenis() JenisAset
+        }
+        class Laptop {
+            -String spesifikasi
+            -String nomorInventaris
+            +Laptop(kode: String, nama: String, spesifikasi: String, nomorInventaris: String)
+            +getSpesifikasi() String
+            +getNomorInventaris() String
+            +getJenis() JenisAset
+            +hitungDenda(hariTerlambat: int) long
+        }
+        class AlatLab {
+            -String laboratorium
+            -TingkatRisiko tingkatRisiko
+            +AlatLab(kode: String, nama: String, laboratorium: String, tingkatRisiko: TingkatRisiko)
+            +getLaboratorium() String
+            +getTingkatRisiko() TingkatRisiko
+            +getJenis() JenisAset
+            +hitungDenda(hariTerlambat: int) long
+        }
+        class Peminjam {
+            <<record>>
+            +String id
+            +String nama
+        }
+        class Peminjaman {
+            -String id
+            -Peminjam peminjam
+            -Aset aset
+            -LocalDateTime mulai
+            -LocalDateTime selesai
+            -StatusPeminjaman status
+            +Peminjaman(id: String, peminjam: Peminjam, aset: Aset, mulai: LocalDateTime, selesai: LocalDateTime)
+            +getId() String
+            +getPeminjam() Peminjam
+            +getAset() Aset
+            +getMulai() LocalDateTime
+            +getSelesai() LocalDateTime
+            +getStatus() StatusPeminjaman
+            +setStatusDariPenyimpanan(status: StatusPeminjaman) void
+            +ubahStatus(baru: StatusPeminjaman) void
+        }
+        class JenisAset {
+            <<enumeration>>
+            RUANG
+            LAPTOP
+            ALAT_LAB
+        }
+        class StatusAset {
+            <<enumeration>>
+            TERSEDIA
+            DIPINJAM
+            RUSAK
+        }
+        class Kondisi {
+            <<enumeration>>
+            BAIK
+            RUSAK_RINGAN
+            RUSAK_BERAT
+        }
+        class StatusPeminjaman {
+            <<enumeration>>
+            DIAJUKAN
+            DISETUJUI
+            DITOLAK
+            DIBATALKAN
+            DIPINJAM
+            TERLAMBAT
+            DIKEMBALIKAN
+        }
+        class TingkatRisiko {
+            <<enumeration>>
+            RENDAH
+            SEDANG
+            TINGGI
+        }
+    }
+
+    namespace id.ac.upb.asetpinjam.katalog {
+        class KatalogAset {
+            -List~Aset~ daftar
+            +tambah(aset: Aset) void
+            +semua() List~Aset~
+            +cari(kata: String) List~Aset~
+            +cari(kata: String, jenis: JenisAset) List~Aset~
+        }
+    }
+
+    namespace id.ac.upb.asetpinjam.jadwal {
+        class JadwalPeminjaman {
+            -List~Peminjaman~ daftar
+            -int kuotaLaptop
+            +JadwalPeminjaman(kuotaLaptop: int)
+            #kuotaLaptop() int
+            #daftarMutable() List~Peminjaman~
+            +tambah(p: Peminjaman) void
+            +bentrok(baru: Peminjaman) boolean
+            +semuaUrutMulai() List~Peminjaman~
+            +perAset() Map‹String, List‹Peminjaman››
+            +hapus(id: String) boolean
+            +ajukan(baru: Peminjaman) void
+        }
+    }
+
+    namespace id.ac.upb.asetpinjam.denda {
+        class DendaFlat {
+            +hitung(aset: Aset, hariTerlambat: int) long
+        }
+        class DendaProgresif {
+            +hitung(aset: Aset, hariTerlambat: int) long
+        }
+        class LayananDenda {
+            +LayananDenda(aturan: AturanDenda)
+            +hitung(aset: Aset, hariTerlambat: int) long
+        }
+    }
+
+    namespace id.ac.upb.asetpinjam.factory {
+        class AsetFactory {
+            -AsetFactory()
+            +buat(jenis: JenisAset, kode: String, nama: String, atribut: String[])$ Aset
+        }
+    }
+
+    namespace id.ac.upb.asetpinjam.exception {
+        class AsetPinjamException {
+            +AsetPinjamException(pesan: String)
+            +AsetPinjamException(pesan: String, sebab: Throwable)
+        }
+        class DataAksesException {
+            +DataAksesException(pesan: String, sebab: Throwable)
+        }
+        class KuotaHabisException {
+            +KuotaHabisException()
+        }
+        class PeminjamanBentrokException {
+            +PeminjamanBentrokException()
+        }
+        class StatusTidakSahException {
+            +StatusTidakSahException()
+        }
+    }
+
+    namespace id.ac.upb.asetpinjam.dao {
+        class AsetDAO {
+            <<interface>>
+            +simpan(aset: Aset) void
+            +cariByKode(kode: String) Optional~Aset~
+            +semua() List~Aset~
+            +perbarui(aset: Aset) void
+            +hapus(kode: String) boolean
+        }
+        class PeminjamanDAO {
+            <<interface>>
+            +simpan(peminjaman: Peminjaman) void
+            +cariById(id: String) Optional~Peminjaman~
+            +perbaruiStatus(id: String, status: StatusPeminjaman) boolean
+        }
+        class JdbcAsetDAO {
+            -Supplier~Connection~ sumberKoneksi
+            +JdbcAsetDAO(sumberKoneksi: Supplier~Connection~)
+            +simpan(aset: Aset) void
+            +cariByKode(kode: String) Optional~Aset~
+            +semua() List~Aset~
+            +perbarui(aset: Aset) void
+            +hapus(kode: String) boolean
+        }
+        class JdbcPeminjamanDAO {
+            -Supplier~Connection~ sumberKoneksi
+            -AsetDAO asetDao
+            +JdbcPeminjamanDAO(sumberKoneksi: Supplier~Connection~, asetDao: AsetDAO)
+            +simpan(peminjaman: Peminjaman) void
+            +cariById(id: String) Optional~Peminjaman~
+            +perbaruiStatus(id: String, status: StatusPeminjaman) boolean
+        }
+        class Koneksi {
+            -Koneksi()
+            +baru()$ Connection
+        }
+    }
+
+    class RuntimeException {
+        <<java.lang>>
+    }
+
+    Aset ..|> DapatDipinjam
+    Ruang --|> Aset
+    Laptop --|> Aset
+    AlatLab --|> Aset
+    Aset "*" --> "1" StatusAset
+    Aset "*" --> "1" Kondisi
+    AlatLab "*" --> "1" TingkatRisiko
+    Peminjaman "*" --> "1" Peminjam
+    Peminjaman "*" --> "1" Aset
+    Peminjaman "*" --> "1" StatusPeminjaman
+    Aset ..> JenisAset
+    Aset ..> Varian
+    KatalogAset "1" o-- "0..*" Aset
+    KatalogAset ..> JenisAset
+    JadwalPeminjaman "1" o-- "0..*" Peminjaman
+    JadwalPeminjaman ..> PeminjamanBentrokException
+    JadwalPeminjaman ..> KuotaHabisException
+    Peminjaman ..> StatusTidakSahException
+    DendaFlat ..|> AturanDenda
+    DendaProgresif ..|> AturanDenda
+    AturanDenda ..> Aset
+    LayananDenda ..> AturanDenda
+    LayananDenda ..> Aset
+    AsetFactory ..> Aset
+    AsetFactory ..> JenisAset
+    JdbcAsetDAO ..|> AsetDAO
+    JdbcPeminjamanDAO ..|> PeminjamanDAO
+    JdbcPeminjamanDAO "*" --> "1" AsetDAO
+    AsetDAO ..> Aset
+    PeminjamanDAO ..> Peminjaman
+    PeminjamanDAO ..> StatusPeminjaman
+    Koneksi ..> DataAksesException
+    JdbcAsetDAO ..> DataAksesException
+    JdbcPeminjamanDAO ..> DataAksesException
+    RuntimeException <|-- AsetPinjamException
+    DataAksesException --|> AsetPinjamException
+    KuotaHabisException --|> AsetPinjamException
+    PeminjamanBentrokException --|> AsetPinjamException
+    StatusTidakSahException --|> AsetPinjamException
