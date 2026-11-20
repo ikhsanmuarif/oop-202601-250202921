@@ -18,13 +18,21 @@ Format tiap entri:
 
 Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 
-## A-01: batas waktu bentrok
-- Pertanyaan: 09:00-11:00 dan 11:00-13:00 pada aset yang sama bentrok atau tidak?
-- Keputusan: (isi)
-- Alasan: (isi)
-- Dampak ke kode: (isi)
-- Tes yang membuktikan: (isi)
+# Asumsi
 
-## Asumsi lain
+## A-01 (Minggu 7): batas waktu bentrok
 
-Tambahkan di sini keputusan lain yang Anda ambil: rumus denda progresif, perubahan skema database, format error API, dan seterusnya.
+**Pertanyaan:** jika satu peminjaman selesai tepat saat peminjaman lain mulai pada aset yang sama
+(misalnya 13:00-15:00 dan 15:00-17:00), apakah keduanya bentrok?
+**Keputusan:** tidak bentrok.
+**Alasan:**
+1. dua peminjaman pada aset yang sama bentrok jika
+`mulaiBaru < selesaiLama` dan `mulaiLama < selesaiBaru`. Jika hanya bersentuhan di ujung waktu,
+salah satu perbandingan bernilai false, sehingga tidak bentrok.
+2. Pada pukul 15:00 peminjam pertama sudah selesai, jadi aset sudah bebas dan boleh langsung dipakai.
+3. Aset dapat dipakai bergantian tanpa jeda yang dipaksakan.
+
+**Dampak:** peminjam harus mengembalikan aset tepat waktu. Keterlambatan ditangani oleh denda, bukan
+oleh aturan bentrok.
+
+**Tes:** `BatasBentrokTest` (`core/src/test/java/id/ac/upb/asetpinjam/mahasiswa/`).
