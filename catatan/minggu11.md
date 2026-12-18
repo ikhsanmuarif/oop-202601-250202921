@@ -6,6 +6,9 @@ Pada minggu ini saya menghubungkan objek domain Java dengan database **PostgreSQ
 
 saya menyiapkan file `.env` di root proyek, menyalakan container PostgreSQL dengan `docker compose up -d`, memuat variabel `DB_URL`, `DB_USER`, dan `DB_PASSWORD` di PowerShell, lalu menjalankan pengujian `Minggu11DaoTest` hingga berhasil.
 
+![bukti uji](/catatan/assets/Screenshot%202026-12-18%20141550.png)
+
+
 DB_PASSWORD adalah kata sandi lokal PostgreSQL untuk user database asetpinjam, misalnya:
 ```env
 DB_PASSWORD=kunci-stang-motor
