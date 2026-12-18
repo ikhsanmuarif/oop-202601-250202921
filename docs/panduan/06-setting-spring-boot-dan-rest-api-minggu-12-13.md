@@ -4,7 +4,7 @@ Pada Minggu 12 dan 13, Anda membuka sistem **Aset-Pinjam** ke dunia luar melalui
 
 ---
 
-## 1. Memahami Arsitektur Multi-Modul & Spring Boot di Repo Ini
+## 1. .Memahami Arsitektur Multi-Modul & Spring Boot di Repo Ini
 
 Berkas `pom.xml` di root mengatur dua modul sekaligus:
 1. **`core/` (`asetpinjam-core`)**: berisi model OOP, aturan denda, jadwal, factory, exception, dan DAO.
