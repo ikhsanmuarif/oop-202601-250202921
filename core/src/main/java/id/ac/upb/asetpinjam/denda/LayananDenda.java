@@ -5,7 +5,7 @@ import id.ac.upb.asetpinjam.model.Aset;
 
 /**
  * Minggu 10: konteks pola Strategy. Aturan denda DISUNTIKKAN lewat konstruktor
- * (bukan dibuat di dalam kelas ini), sehingga bisa diganti tanpa mengubah kelas ini.
+ *(bukan dibuat di dalam kelas ini), sehingga bisa diganti tanpa mengubah kelas ini.
  */
 public class LayananDenda {
 

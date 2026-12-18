@@ -10,7 +10,7 @@
 ## Keputusan desain
 
 - **`AsetFactory.buat` (Factory Pattern):** Pembuatan subclass `Aset` dipusatkan pada satu method statis dengan pemisahan privat (`buatRuang`, `buatLaptop`, `buatAlatLab`, dan `wajibJumlahAtribut`). Semua kesalahan input (`jenis == null`, `atribut == null`, jumlah atribut tidak sesuai, angka kapasitas tidak valid, atau nilai `TingkatRisiko` kosong/tidak dikenal) melempar `IllegalArgumentException`.
-- **`LayananDenda` (Strategy Pattern):** `LayananDenda` hanya memegang abstraksi `AturanDenda` sehingga strategi denda (`DendaFlat`, `DendaProgresif`, atau aturan baru seperti batas maksimum) dapat ditukar tanpa mengubah `LayananDenda`.
+- **`LayananDenda` (Strategy Pattern):** `LayananDenda` hanya memegang abstraksi `AturanDenda` sehingga strategi denda (`DendaFlat`, `DendaProgresif`, atau aturan baru seperti batas maksimum) dapat ditukar tanpa mengubah `LayananDenda`..
 - **Tes paling penting dan alasannya:**
   1. **Tes batas waktu bentrok & status tidak menempati jadwal (`KeputusanBisnisTest`):** Memastikan aturan `[mulai, selesai)` serta status `DITOLAK`/`DIBATALKAN` tidak mengunci jadwal secara keliru, karena kesalahan di logika jadwal langsung berdampak pada seluruh proses peminjaman.
   2. **Tes kuota laptop hanya menghitung `DISETUJUI` dan `DIPINJAM` (`KeputusanBisnisTest`):** Memverifikasi aturan bisnis varian NIM (kuota laptop = 1 untuk digit terakhir `1`) tidak salah menolak pengajuan berstatus `DIAJUKAN`.

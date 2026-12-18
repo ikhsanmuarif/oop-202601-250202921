@@ -7,7 +7,7 @@ import id.ac.upb.asetpinjam.model.Laptop;
 import id.ac.upb.asetpinjam.model.Ruang;
 import id.ac.upb.asetpinjam.model.TingkatRisiko;
 
-/** Minggu 10: pola Factory. Satu pintu untuk membuat aset dari jenisnya. */
+/**Minggu 10: pola Factory. Satu pintu untuk membuat aset dari jenisnya. */
 public final class AsetFactory {
 
     private AsetFactory() {
