@@ -28,3 +28,26 @@ Pengujian `Minggu12AsetApiTest` dan `Minggu13LanjutanApiTest` (termasuk verifika
 ```powershell
 mvn -pl api -am test "-Dgroups=week12 | week13"
 ```
+
+### POST aset
+```json
+{
+  "jenis": "RUANG",
+  "kode": "R-101",
+  "nama": "Lab OOP",
+  "kapasitas": 40
+}
+```
+![hasil test](assets/POST.png)
+
+### GET aset
+![](assets/GETaset.png)
+
+### GET aset(kode)
+```json
+R-101
+```
+![](assets/GETasetkode.png)
+
+### DELETE
+![](assets/DELETE.png)
