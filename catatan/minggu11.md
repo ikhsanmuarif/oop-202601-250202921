@@ -19,6 +19,6 @@
 
 - **Alat yang dipakai:** Antigravity (Gemini 4 Hydrogen)
 - **Bagian yang dibantu AI:** Implementasi `JdbcAsetDAO` dan `JdbcPeminjamanDAO` serta penyusunan catatan minggu 11.
-- **Prompt utama:** `"kerjakan minggu 11 dulu saja"`
+- **Prompt utama:** `"bantu saya memahami tugas minggu 11 dengan memberikan penjelasn dari setiap kode"`
 - **Yang saya ubah atau tolak dari saran AI, dan alasannya:** memastikan penutupan koneksi di `JdbcPeminjamanDAO.cariById` dilakukan sebelum memanggil `asetDao.cariByKode`.
 - **Satu hal yang saya pahami lebih baik sekarang:** `PreparedStatement` memisahkan struktur SQL dari nilai input sehingga aman terhadap SQL injection sekaligus memudahkan pengisian nilai `NULL` bertipe SQL lewat `Types`.
