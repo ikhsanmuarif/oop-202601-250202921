@@ -26,7 +26,8 @@ Pada minggu ini saya melengkapi validasi input, penanganan error global, endpoin
 Pengujian `Minggu12AsetApiTest` dan `Minggu13LanjutanApiTest` (termasuk verifikasi `/v3/api-docs`) menghasilkan **BUILD SUCCESS** (`Tests run: 13, Failures: 0, Errors: 0, Skipped: 0`).
 
 ```powershell
-mvn -pl api -am test "-Dgroups=week12 | week13"
+mvn -pl core -am install -DskipTests
+mvn -pl api spring-boot:run
 ```
 
 ### POST aset
