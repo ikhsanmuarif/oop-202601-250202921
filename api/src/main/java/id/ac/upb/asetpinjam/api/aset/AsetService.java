@@ -7,7 +7,7 @@ import java.util.Objects;
 import org.springframework.stereotype.Service;
 
 /**
- * Minggu 12: logika aplikasi di antara controller dan repository.
+ * Minggu 12-13: logika aplikasi di antara controller dan repository.
  * Gunakan AsetFactory dari modul core untuk membuat objek aset (jangan membuat sendiri per jenis di sini).
  */
 @Service
@@ -32,6 +32,9 @@ public class AsetService {
                 permintaan.kode(),
                 permintaan.nama(),
                 ekstrakAtribut(permintaan));
+        if (repository.cariByKode(aset.getKode()).isPresent()) {
+            throw new AsetSudahAdaException(aset.getKode());
+        }
         repository.simpan(aset);
         return AsetResponse.dari(aset);
     }

@@ -76,4 +76,4 @@ oleh aturan bentrok.
 - **Alasan:** Konsisten dengan mesin status pada `docs/aturan-bisnis.md` dan `Peminjaman.ubahStatus`, serta menjaga agar perhitungan denda tetap terpisah pada `AturanDenda` / `LayananDenda` khusus untuk keterlambatan.
 - **Dampak ke kode:** `Peminjaman.ubahStatus`, `StatusTidakSahException`.
 - **Tes yang membuktikan:** `PatternMinggu10Test` (`core/src/test/java/id/ac/upb/asetpinjam/mahasiswa/`).
-.
+
