@@ -99,7 +99,7 @@ Jika lebih nyaman memakai tampilan grafis (GUI), Anda juga dapat menghubungkan *
 
 ---
 
-## 4. Setting Variabel Lingkungan untuk JDBC (`Koneksi.baru()`)
+## 4. .Setting Variabel Lingkungan untuk JDBC (`Koneksi.baru()`)
 
 Kelas [`Koneksi`](../../core/src/main/java/id/ac/upb/asetpinjam/dao/Koneksi.java) membaca koneksi database dari variabel lingkungan OS (`System.getenv`): `DB_URL`, `DB_USER`, dan `DB_PASSWORD`.
 
